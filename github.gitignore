@@ -1,0 +1,12 @@
+# =====================================================================
+# .gitignore — AI News Agent
+# Files listed here are excluded from version control.
+# This protects sensitive credentials and keeps the repo clean.
+# =====================================================================
+
+# Environment variables — contains real email and API credentials
+.env
+
+# Python cache files
+__pycache__/
+*.pyc

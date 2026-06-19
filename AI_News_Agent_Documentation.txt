@@ -1,0 +1,92 @@
+================================================================
+AI NEWS AGENT — PROJECT DOCUMENTATION
+================================================================
+
+
+PROJECT DESCRIPTION
+-------------------
+The AI News Agent is a Python-based automated daily briefing system
+that monitors the technology landscape and delivers a curated,
+AI-synthesized intelligence digest to your inbox every morning.
+
+The agent fetches articles from multiple RSS feeds across leading
+technology publications, filters them by relevance using a configurable
+keyword list, and passes the raw content to Google's Gemini API for
+synthesis. Gemini transforms the raw feed data into a structured,
+dark-mode styled HTML email organized into three editorial sections:
+Strategic Shifts, Engineering & Deep Tech, and Context & Market
+Ecosystem. The final briefing is delivered via Gmail's SMTP server.
+
+The system is designed around a simple user configuration panel at
+the top of the script — sources can be toggled on or off, topic
+keywords can be adjusted, and email credentials are stored as plain
+variables. No complex setup is required beyond a Gmail App Password
+and a Gemini API key.
+
+
+SOURCES MONITORED
+-----------------
+- TechCrunch
+- The Verge
+- WIRED
+- Ars Technica
+- MIT Technology Review
+- IEEE Spectrum
+- VentureBeat (AI section)
+- Hacker News (top stories, filtered by keyword)
+
+
+TECHNOLOGIES USED
+-----------------
+Language:
+  - Python 3
+
+Standard Library Modules:
+  - urllib.request     — HTTP requests to fetch RSS feeds
+  - xml.etree.ElementTree — Parsing RSS/XML feed responses
+  - smtplib            — Sending email via Gmail SMTP
+  - email.mime         — Constructing multipart HTML email messages
+  - json               — Parsing Hacker News Firebase API responses
+  - time               — Retry delay logic for API calls
+  - datetime           — Generating date-stamped email subject lines
+  - os                 — Environment and path utilities
+
+Third-Party Libraries:
+  - google-genai       — Google Gemini API client for AI summarization
+
+External APIs & Services:
+  - Google Gemini API (gemini-2.5-flash) — Content synthesis
+  - Hacker News Firebase API             — Top story headlines
+  - Gmail SMTP (smtp.gmail.com, port 587) — Email delivery
+  - RSS 2.0 feeds from 7 publications
+
+
+WHAT I LEARNED
+--------------
+- How to fetch and parse RSS/XML feeds programmatically using only
+  Python's standard library, without any third-party RSS parser.
+
+- How to interact with the Google Gemini API to pass raw, unstructured
+  content and receive formatted HTML output via a system prompt.
+
+- How to construct and send HTML emails using smtplib and MIME,
+  including Gmail App Passwords as an alternative to OAuth.
+
+- How to implement retry logic with exponential backoff for handling
+  intermittent API failures (e.g. Gemini 503 errors).
+
+- How RSS feed URLs break over time — sites migrate paths, change URL
+  structures, or block non-browser user agents — and how to diagnose
+  and fix HTTP 404 errors caused by stale feed URLs.
+
+- How to architect a simple data pipeline: fetch → filter → synthesize
+  → deliver, with each stage isolated into its own function.
+
+- How to write a configurable script where non-technical settings
+  (sources, keywords, credentials) are separated from the engine logic.
+
+
+================================================================
+Project by: Jay Garshong
+Location: Kumasi, Ghana
+================================================================
